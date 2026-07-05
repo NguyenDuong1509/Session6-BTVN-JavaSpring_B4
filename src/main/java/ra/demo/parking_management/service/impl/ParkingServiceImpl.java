@@ -4,6 +4,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import ra.demo.parking_management.model.dto.request.TicketRequest;
 import ra.demo.parking_management.model.dto.response.TicketResponse;
+import ra.demo.parking_management.model.dto.response.TicketSummaryResponse;
 import ra.demo.parking_management.model.entity.ParkingTicket;
 import ra.demo.parking_management.model.entity.Vehicle;
 import ra.demo.parking_management.model.entity.Zone;
@@ -13,6 +14,7 @@ import ra.demo.parking_management.repository.ZoneRepository;
 import ra.demo.parking_management.service.ParkingService;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class ParkingServiceImpl implements ParkingService {
@@ -77,6 +79,11 @@ public class ParkingServiceImpl implements ParkingService {
 
         ParkingTicket saved = ticketRepository.save(ticket);
         return toTicketResponse(saved);
+    }
+
+    @Override
+    public List<TicketSummaryResponse> getTodayTicketSummary() {
+        return ticketRepository.findTodayTicketSummaries();
     }
 
     private TicketResponse toTicketResponse(ParkingTicket ticket) {
