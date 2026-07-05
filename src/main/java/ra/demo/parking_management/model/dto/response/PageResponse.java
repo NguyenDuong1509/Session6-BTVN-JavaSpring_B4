@@ -1,4 +1,4 @@
-package ra.demo.parking_management.model.response;
+package ra.demo.parking_management.model.dto.response;
 
 import java.util.List;
 

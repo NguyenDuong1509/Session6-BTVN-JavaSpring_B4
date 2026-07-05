@@ -2,10 +2,10 @@ package ra.demo.parking_management.controller;
 
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-import ra.demo.parking_management.model.request.VehicleCreateRequest;
-import ra.demo.parking_management.model.response.ApiResponse;
-import ra.demo.parking_management.model.response.PageResponse;
-import ra.demo.parking_management.model.response.VehicleResponse;
+import ra.demo.parking_management.model.dto.request.VehicleCreateRequest;
+import ra.demo.parking_management.model.dto.response.ApiResponse;
+import ra.demo.parking_management.model.dto.response.PageResponse;
+import ra.demo.parking_management.model.dto.response.VehicleResponse;
 import ra.demo.parking_management.service.VehicleService;
 
 @RestController

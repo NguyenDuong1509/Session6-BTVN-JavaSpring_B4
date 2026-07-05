@@ -1,12 +1,11 @@
 package ra.demo.parking_management.service;
 
 import org.springframework.stereotype.Service;
-import ra.demo.parking_management.model.entity.ParkingTicket;
-import ra.demo.parking_management.model.entity.VehicleType;
+import ra.demo.parking_management.model.dto.request.TicketRequest;
+import ra.demo.parking_management.model.dto.response.TicketResponse;
 
 @Service
 public interface ParkingService {
-    ParkingTicket checkIn(String licensePlate, String color, VehicleType type);
-    ParkingTicket checkOut(String licensePlate);
-
+    TicketResponse checkIn(TicketRequest request);
+    TicketResponse checkOut(Long vehicleId);
 }

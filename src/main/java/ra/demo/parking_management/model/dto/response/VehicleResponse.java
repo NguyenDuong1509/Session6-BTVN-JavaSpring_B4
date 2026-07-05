@@ -1,18 +1,30 @@
-package ra.demo.parking_management.model.request;
+package ra.demo.parking_management.model.dto.response;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import ra.demo.parking_management.model.entity.VehicleType;
 
-public class VehicleCreateRequest {
-    @NotBlank
+public class VehicleResponse {
+    private Long id;
     private String licensePlate;
-
-    @NotBlank
     private String color;
-
-    @NotNull
     private VehicleType type;
+
+    public VehicleResponse() {
+    }
+
+    public VehicleResponse(Long id, String licensePlate, String color, VehicleType type) {
+        this.id = id;
+        this.licensePlate = licensePlate;
+        this.color = color;
+        this.type = type;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public String getLicensePlate() {
         return licensePlate;

@@ -6,7 +6,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import ra.demo.parking_management.model.entity.ParkingTicket;
+import ra.demo.parking_management.model.dto.request.TicketRequest;
+import ra.demo.parking_management.model.dto.response.TicketResponse;
 import ra.demo.parking_management.model.entity.VehicleType;
 import ra.demo.parking_management.service.ParkingService;
 
@@ -28,12 +29,12 @@ public class ParkingController {
 
     @PostMapping("/check-in")
     public String checkIn(
-            @RequestParam String licensePlate,
-            @RequestParam String color,
-            @RequestParam VehicleType type,
+            @RequestParam Long vehicleId,
+            @RequestParam Long zoneId,
             Model model) {
         try {
-            ParkingTicket ticket = parkingService.checkIn(licensePlate, color, type);
+            TicketRequest request = new TicketRequest(vehicleId, zoneId);
+            TicketResponse ticket = parkingService.checkIn(request);
             model.addAttribute("message", "Check-in thành công!");
             model.addAttribute("ticket", ticket);
         } catch (RuntimeException ex) {
@@ -45,10 +46,10 @@ public class ParkingController {
 
     @PostMapping("/check-out")
     public String checkOut(
-            @RequestParam String licensePlate,
+            @RequestParam Long vehicleId,
             Model model) {
         try {
-            ParkingTicket ticket = parkingService.checkOut(licensePlate);
+            TicketResponse ticket = parkingService.checkOut(vehicleId);
             model.addAttribute("message", "Check-out thành công!");
             model.addAttribute("ticket", ticket);
         } catch (RuntimeException ex) {
